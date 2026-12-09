@@ -1,32 +1,40 @@
-# ARANAV Portfolio — V28.1 Core Audit Hotfix (Hinglish)
+# ARANAV — Final Fixed Website Recovery (V29)
 
-## Ek real playback issue mila aur fix hua
+## Root cause
 
-V28 markup mein desktop `<source>` pehle tha aur us par koi `media` condition nahi thi. Browser pehle eligible source ko select karta hai, isliye mobile screen par bhi desktop MP4 select ho sakta tha. V28.1 is order ko fix karta hai:
+The current GitHub `main` commit (`a52f976`, message `V28`) replaced the published root with upgrade-kit files and removed the root `index.html`. GitHub Pages therefore serves the custom `404.html` instead of the portfolio homepage.
 
-1. Mobile source first: `(max-width: 760px)`.
-2. Desktop source second: fallback for wider screens.
+This V29 recovery restores the real homepage and keeps the V28.1 design system:
 
-Runtime JavaScript startup par isi order ko dobara normalize karta hai, taaki markup accidentally reverse ho tab bhi correction ho.
+- Restores a root-level `index.html`.
+- Official AA monogram and ARANAV wordmark.
+- Exactly one video, in the hero section only.
+- Original workspace, navy-suit and dark-suit photos remain still images in About.
+- Responsive mobile-first / desktop-fallback hero video sources.
+- Midnight Sapphire / Champagne dark theme and White / Crimson light theme.
+- Four interactive skill doors, case studies, experience timeline, theme switch, contact dialog and résumé link retained.
+- Updated privacy and 404 pages.
 
-## Install kaise karein
+## Why some older resources use a pinned GitHub URL
 
-1. Current GitHub repository ka ZIP download karo.
-2. `apply-v28.1.html` Chrome mein kholo.
-3. Current V27 `index.html` select karo. Agar V28.0 already apply hai, toh current V28 `index.html` bhi select kar sakte ho.
-4. `index-v28.1.html` download hoga; ise `index.html` rename karo.
-5. `premium-v28.css` aur `premium-v28.js` repository root mein upload/replace karo.
-6. `privacy.html` aur `404.html` package copies se replace karo.
-7. Existing `assets/photos/` delete mat karna. Working-desk, portrait-blue, portrait-dark photos aur V25 hero MP4/poster wahi rehne chahiye.
-8. GitHub par commit/push aur Pages deploy karo.
+The V28 `main` commit no longer includes the V21 core stylesheet/runtime, original supporting photographs or résumé. Those files still exist in the last complete V21 commit:
 
-Installer V27/V28 markers, one-hero-video rule, AA mark, 4 skill doors, theme switch, contact dialog, resume, three photo references aur responsive source order verify karta hai. Expected structure match nahi hua toh output generate nahi karega.
+`a44f9b323eea7da6bf4a7de63fc79f2b15c91f84`
 
-## Media rule
-- Hero: ek video element only.
-- Mobile: 480×600 rendition up to 760 CSS px.
-- Desktop: 720×900 rendition above 760 CSS px.
-- About: working-desk + blue suit + dark suit original static photos.
+The restored homepage loads the V21 core CSS/JS, original photos and résumé from that immutable commit via `raw.githubusercontent.com`. This is an emergency compatibility bridge; it avoids asking you to restore the old photo library manually. The V26/V27/V28 theme layers, AA logo and hero video assets are included locally in this recovery kit.
 
-## Testing status
-HTML/CSS/JS validation, in-memory Chromium layout tests (19 widths × 2 themes), installer tests for V27 and V28.0 inputs, MP4 decode and responsive source selection, contrast calculations and ZIP integrity `QA-REPORT.md` mein listed hain. Physical Android/iPhone and live GitHub Pages verification abhi pending hain.
+## Android installation
+
+1. Download and extract `Aranav-Final-Fixed-Website-Recovery.zip`.
+2. Open the repository upload page: `https://github.com/ARANAVas/Aranav-Digital-Portfolio/upload/main`.
+3. In the repository root, upload these root files from the extracted folder: `index.html`, `privacy.html`, `404.html`, `premium-v26.css`, `premium-v26.js`, `premium-v27.css`, `premium-v27.js`.
+4. Commit with message: `Restore ARANAV homepage — final recovery V29`.
+5. The current V28 branch already contains `premium-v28.css`, `premium-v28.js`, AA logo/favicon and hero video files at the expected paths. Keep those existing assets. The ZIP also contains backup copies in case any are missing; upload the `assets/` folder contents only if those paths are absent.
+6. Open `https://aranavas.github.io/Aranav-Digital-Portfolio/` and refresh after GitHub Pages finishes publishing.
+
+## Important
+
+- Upload this package as an **overlay** into the existing repository. Do not delete the current V28 files.
+- `index.html` must be in the repository publishing root, not inside a subfolder.
+- Do not rename the hero MP4, poster, CSS or JS files.
+- The V21 CSS/JS and photos are referenced from the pinned V21 commit; no photo removal or replacement occurs.
