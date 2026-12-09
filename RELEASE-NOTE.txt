@@ -1,3 +1,0 @@
-FINAL FIX — upload the contents of this package into the existing GitHub repository root.
-The key file is index.html. It was missing from main, causing the homepage URL to show 404.
-Do not delete or replace the repository with this ZIP. Upload as an overlay and commit.
